@@ -1,0 +1,46 @@
+<!-- titulo: Tienda de equipos para alturas | Jarline Solutions
+     descripcion: Arneses, eslingas, conectores, líneas de vida y equipos de rescate certificados. Arma tu pedido y finalízalo por WhatsApp.
+     imagen: img/banner-tienda.jpg
+     activo: tienda -->
+<section class="cabecera-tienda">
+  <div class="contenedor">
+    <span class="etiqueta">Tienda Jarline</span>
+    <h1>Equipos certificados para trabajo en alturas</h1>
+    <p>Agrega los equipos que necesitas al carrito y finaliza tu pedido por WhatsApp. Te confirmamos disponibilidad, precio de envío y forma de pago.</p>
+  </div>
+</section>
+<section style="padding-top:20px">
+  <div class="contenedor">
+    <div class="filtros" id="filtros"><input type="search" id="buscar" placeholder="Buscar equipo…"></div>
+    <div class="productos" id="productos"></div>
+  </div>
+</section>
+
+<!-- scripts -->
+<script>
+(function(){
+  const cont=document.getElementById('productos'), filtros=document.getElementById('filtros'), buscar=document.getElementById('buscar');
+  let cat='Todos';
+  ['Todos',...CATEGORIAS].forEach(c=>{const b=document.createElement('button');b.textContent=c;if(c===cat)b.classList.add('activo');
+    b.onclick=()=>{cat=c;filtros.querySelectorAll('button').forEach(x=>x.classList.toggle('activo',x===b));pintar();};filtros.insertBefore(b,buscar);});
+  buscar.addEventListener('input',pintar);
+  const sinFoto='<div class="sin-foto"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm-1 7h2l3 5-1.7 1L13 12.6V16l2 6h-2l-1-4-1 4H9l2-6v-3.4L9.7 15 8 14z"/></svg>Foto próximamente</div>';
+  function pintar(){
+    const q=buscar.value.trim().toLowerCase();
+    const lista=PRODUCTOS.filter(p=>(cat==='Todos'||p.categoria===cat)&&(!q||(p.nombre+' '+(p.marca||'')+' '+p.descripcion).toLowerCase().includes(q)));
+    cont.innerHTML=lista.length?lista.map(p=>`
+      <article class="producto">
+        <div class="foto">${p.imagen?`<img src="${p.imagen}" alt="${p.nombre}" loading="lazy">`:sinFoto}${p.marca?`<span class="marca">${p.marca}</span>`:''}</div>
+        <div class="cuerpo">
+          <h3>${p.nombre}</h3>
+          <p>${p.descripcion||''}</p>
+          <div class="precio ${p.precio?'':'consultar'}">${p.precio?pesos(p.precio):'Precio a consultar'}</div>
+          <button class="btn" data-id="${p.id}">Agregar al carrito</button>
+        </div>
+      </article>`).join(''):'<p class="vacio">No encontramos equipos con ese criterio.</p>';
+    cont.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{Carrito.agregar(b.dataset.id);b.textContent='✓ Agregado';b.classList.add('agregado');
+      setTimeout(()=>{b.textContent='Agregar al carrito';b.classList.remove('agregado');},1300);});
+  }
+  pintar();
+})();
+</script>

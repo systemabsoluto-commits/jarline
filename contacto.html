@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto | Jarline Solutions</title>
+<meta name="description" content="Cotiza anclajes, líneas de vida, inspecciones, formación o equipos. Cra. 69P #78-70, Bogotá. WhatsApp +57 311 864 2007.">
+<link rel="icon" href="img/favicon.png">
+<meta property="og:title" content="Contacto | Jarline Solutions">
+<meta property="og:description" content="Cotiza anclajes, líneas de vida, inspecciones, formación o equipos. Cra. 69P #78-70, Bogotá. WhatsApp +57 311 864 2007.">
+<meta property="og:image" content="https://jarline.co/img/servicio-inspeccion.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <div class="contenedor">
+    <a href="index.html" class="logo"><img src="img/logo-jarline-claro.png" alt="Jarline Solutions"></a>
+    <nav class="menu">
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="formacion.html">Formación</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="tienda.html">Tienda</a>
+      <a href="contacto.html" class="activo">Contacto</a>
+      <a class="btn" data-wa="Hola Jarline Solutions, quisiera una cotización.">Cotizar</a>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn-carrito" aria-label="Ver carrito"><svg viewBox="0 0 24 24"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.2 4l.4 2H21l-2.3 8.3a2 2 0 0 1-1.9 1.5H8.1a2 2 0 0 1-2-1.6L3.4 2H1V0h4l.2 1"/></svg><span class="contador"></span></button>
+      <button class="hamburguesa" aria-label="Menú">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="cabecera-pagina" style="--fondo:url(../img/servicio-inspeccion.jpg)">
+  <div class="contenedor">
+    <span class="etiqueta">Contáctanos</span>
+    <h1>Hablemos de tu proyecto</h1>
+    <p>Escríbenos por WhatsApp o déjanos tus datos y te respondemos lo antes posible.</p>
+  </div>
+</section>
+<section id="contacto" style="background:var(--negro-2)">
+  <div class="contenedor">
+    <h2>Solicita una cotización</h2>
+    <p class="intro">Cuéntanos tu proyecto y te respondemos por WhatsApp.</p>
+    <div class="contacto-grid">
+      <div>
+        <form class="cotizacion" id="form-cotizacion">
+          <input name="nombre" placeholder="Nombre *" required>
+          <input name="empresa" placeholder="Empresa">
+          <input name="telefono" placeholder="Teléfono *" required>
+          <select name="servicio">
+            <option>Anclajes y líneas de vida</option>
+            <option>Inspección y pruebas de carga</option>
+            <option>Inspección de equipos anticaídas</option>
+            <option>Formación / cursos</option>
+            <option>Compra de equipos</option>
+            <option>Otro</option>
+          </select>
+          <textarea name="mensaje" placeholder="Cuéntanos sobre tu proyecto"></textarea>
+          <button class="btn btn-wa" type="submit"><span class="ico-wa"></span>Enviar por WhatsApp</button>
+        </form>
+      </div>
+      <div>
+        <div class="dato"><div class="ico">📍</div><div><strong>Oficina principal</strong>Cra. 69P #78-70, Bogotá, Colombia</div></div>
+        <div class="dato"><div class="ico">📞</div><div><strong>Celular / WhatsApp</strong><a href="tel:+573118642007">+57 311 864 2007</a> · <a href="tel:+573028520044">+57 302 852 0044</a></div></div>
+        <div class="dato"><div class="ico">✉️</div><div><strong>Correo</strong><a href="mailto:contacto@jarline.co">contacto@jarline.co</a></div></div>
+        <iframe class="mapa" loading="lazy" title="Mapa Jarline Solutions" src="https://www.google.com/maps?q=Cra.+69P+%2378-70,+Bogot%C3%A1&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div>
+      <img src="img/logo-jarline-claro.png" alt="Jarline Solutions" style="height:42px;margin-bottom:14px">
+      <p>Empresa líder en técnicas de trabajo seguro, para cuidar la vida de los trabajadores colombianos.</p>
+    </div>
+    <div><h4>Sitio</h4><ul><li><a href="servicios.html">Servicios</a></li><li><a href="formacion.html">Formación</a></li><li><a href="proyectos.html">Proyectos</a></li><li><a href="tienda.html">Tienda</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li>Cra. 69P #78-70, Bogotá</li><li><a href="tel:+573118642007">+57 311 864 2007</a></li><li><a href="mailto:contacto@jarline.co">contacto@jarline.co</a></li></ul></div>
+    <div class="legal">© <span id="anio"></span> Jarline Solutions S.A.S. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<a class="wa-flotante ico-wa" data-wa="Hola Jarline Solutions, quisiera más información." aria-label="WhatsApp"></a>
+
+<div class="capa"></div>
+<aside class="carrito" aria-label="Carrito">
+  <header><h3>Tu pedido</h3><button class="cerrar" aria-label="Cerrar">×</button></header>
+  <div class="items"></div>
+  <footer>
+    <div class="total"><span>Total</span><span></span></div>
+    <input id="pedido-nombre" placeholder="Tu nombre o empresa">
+    <input id="pedido-ciudad" placeholder="Ciudad de entrega">
+    <textarea id="pedido-nota" rows="2" placeholder="Nota (tallas, factura, etc.)"></textarea>
+    <button class="btn btn-wa" id="enviar-pedido"><span class="ico-wa"></span>Finalizar pedido por WhatsApp</button>
+    <p class="nota">Confirmamos disponibilidad, envío y forma de pago por WhatsApp. No se cobra nada en la página.</p>
+    <button class="btn btn-borde" id="vaciar" style="font-size:.8rem;padding:.5rem">Vaciar carrito</button>
+  </footer>
+</aside>
+
+<script src="js/productos.js"></script>
+<script src="js/sitio.js"></script>
+
+</body>
+</html>
