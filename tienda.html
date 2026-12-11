@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tienda de equipos para alturas | Jarline Solutions</title>
+<meta name="description" content="Instalación e inspección de puntos de anclaje y líneas de vida, inspección de equipos anticaídas, formación en trabajo en alturas y venta de equipos certificados en Bogotá, Colombia.">
+<link rel="icon" href="img/favicon.png">
+<meta property="og:title" content="Jarline Solutions | Trabajo seguro en alturas">
+<meta property="og:description" content="Anclajes, líneas de vida, inspección de equipos, formación y tienda de equipos certificados en Bogotá.">
+<meta property="og:image" content="img/hero-formacion.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <div class="contenedor">
+    <a href="index.html" class="logo"><img src="img/logo-jarline-claro.png" alt="Jarline Solutions"></a>
+    <nav class="menu">
+      <a href="index.html#servicios">Servicios</a>
+      <a href="index.html#formacion">Formación</a>
+      <a href="index.html#proyectos">Proyectos</a>
+      <a href="tienda.html" class="activo">Tienda</a>
+      <a href="index.html#contacto">Contacto</a>
+      <a class="btn" data-wa="Hola Jarline Solutions, quisiera una cotización.">Cotizar</a>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn-carrito" aria-label="Ver carrito"><svg viewBox="0 0 24 24"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.2 4l.4 2H21l-2.3 8.3a2 2 0 0 1-1.9 1.5H8.1a2 2 0 0 1-2-1.6L3.4 2H1V0h4l.2 1"/></svg><span class="contador"></span></button>
+      <button class="hamburguesa" aria-label="Menú">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="cabecera-tienda">
+  <div class="contenedor">
+    <span class="etiqueta">Tienda Jarline</span>
+    <h1>Equipos certificados para trabajo en alturas</h1>
+    <p>Agrega los equipos que necesitas al carrito y finaliza tu pedido por WhatsApp. Te confirmamos disponibilidad, precio de envío y forma de pago.</p>
+  </div>
+</section>
+<section style="padding-top:20px">
+  <div class="contenedor">
+    <div class="filtros" id="filtros"><input type="search" id="buscar" placeholder="Buscar equipo…"></div>
+    <div class="productos" id="productos"></div>
+  </div>
+</section>
+<footer class="pie">
+  <div class="contenedor">
+    <div>
+      <img src="img/logo-jarline-claro.png" alt="Jarline Solutions" style="height:42px;margin-bottom:14px">
+      <p>Empresa líder en técnicas de trabajo seguro, para cuidar la vida de los trabajadores colombianos.</p>
+    </div>
+    <div><h4>Sitio</h4><ul><li><a href="index.html#servicios">Servicios</a></li><li><a href="index.html#formacion">Formación</a></li><li><a href="index.html#proyectos">Proyectos</a></li><li><a href="tienda.html">Tienda</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li>Cra. 69P #78-70, Bogotá</li><li><a href="tel:+573118642007">+57 311 864 2007</a></li><li><a href="mailto:contacto@jarline.co">contacto@jarline.co</a></li></ul></div>
+    <div class="legal">© <span id="anio"></span> Jarline Solutions S.A.S. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<a class="wa-flotante ico-wa" data-wa="Hola Jarline Solutions, quisiera más información." aria-label="WhatsApp"></a>
+
+<div class="capa"></div>
+<aside class="carrito" aria-label="Carrito">
+  <header><h3>Tu pedido</h3><button class="cerrar" aria-label="Cerrar">×</button></header>
+  <div class="items"></div>
+  <footer>
+    <div class="total"><span>Total</span><span></span></div>
+    <input id="pedido-nombre" placeholder="Tu nombre o empresa">
+    <input id="pedido-ciudad" placeholder="Ciudad de entrega">
+    <textarea id="pedido-nota" rows="2" placeholder="Nota (tallas, factura, etc.)"></textarea>
+    <button class="btn btn-wa" id="enviar-pedido"><span class="ico-wa"></span>Finalizar pedido por WhatsApp</button>
+    <p class="nota">Confirmamos disponibilidad, envío y forma de pago por WhatsApp. No se cobra nada en la página.</p>
+    <button class="btn btn-borde" id="vaciar" style="font-size:.8rem;padding:.5rem">Vaciar carrito</button>
+  </footer>
+</aside>
+
+<script src="js/productos.js"></script>
+<script src="js/sitio.js"></script>
+<script>
+(function(){
+  const cont=document.getElementById('productos'), filtros=document.getElementById('filtros'), buscar=document.getElementById('buscar');
+  let cat='Todos';
+  ['Todos',...CATEGORIAS].forEach(c=>{const b=document.createElement('button');b.textContent=c;if(c===cat)b.classList.add('activo');
+    b.onclick=()=>{cat=c;filtros.querySelectorAll('button').forEach(x=>x.classList.toggle('activo',x===b));pintar();};filtros.insertBefore(b,buscar);});
+  buscar.addEventListener('input',pintar);
+  const sinFoto='<div class="sin-foto"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm-1 7h2l3 5-1.7 1L13 12.6V16l2 6h-2l-1-4-1 4H9l2-6v-3.4L9.7 15 8 14z"/></svg>Foto próximamente</div>';
+  function pintar(){
+    const q=buscar.value.trim().toLowerCase();
+    const lista=PRODUCTOS.filter(p=>(cat==='Todos'||p.categoria===cat)&&(!q||(p.nombre+' '+(p.marca||'')+' '+p.descripcion).toLowerCase().includes(q)));
+    cont.innerHTML=lista.length?lista.map(p=>`
+      <article class="producto">
+        <div class="foto">${p.imagen?`<img src="${p.imagen}" alt="${p.nombre}" loading="lazy">`:sinFoto}${p.marca?`<span class="marca">${p.marca}</span>`:''}</div>
+        <div class="cuerpo">
+          <h3>${p.nombre}</h3>
+          <p>${p.descripcion||''}</p>
+          <div class="precio ${p.precio?'':'consultar'}">${p.precio?pesos(p.precio):'Precio a consultar'}</div>
+          <button class="btn" data-id="${p.id}">Agregar al carrito</button>
+        </div>
+      </article>`).join(''):'<p class="vacio">No encontramos equipos con ese criterio.</p>';
+    cont.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{Carrito.agregar(b.dataset.id);b.textContent='✓ Agregado';b.classList.add('agregado');
+      setTimeout(()=>{b.textContent='Agregar al carrito';b.classList.remove('agregado');},1300);});
+  }
+  pintar();
+})();
+</script>
+</body>
+</html>
